@@ -1,0 +1,374 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AURA | Explore Looks</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+
+<body data-page="looks">
+
+<div class="container-fluid">
+
+    <div class="row min-vh-100">
+
+        <!-- Navegación lateral -->
+
+        <aside class="col-lg-2 sidebar">
+
+            <a href="index.html" class="brand">AURA</a>
+
+            <span class="brand-subtitle">
+                DRESS FOR THE MOMENT
+            </span>
+
+            <nav class="navigation">
+
+                <a href="index.html">
+                    <i class="bi bi-house-door"></i>
+                    Discover
+                </a>
+
+                <a href="looks.html" class="active">
+                    <i class="bi bi-stars"></i>
+                    Looks
+                </a>
+
+                <a href="create-look.html">
+                    <i class="bi bi-plus-circle"></i>
+                    Create My Look
+                </a>
+
+                <a href="wardrobe.html">
+                    <i class="bi bi-bag"></i>
+                    Wardrobe
+                </a>
+
+                <a href="profile.html">
+                    <i class="bi bi-person"></i>
+                    Profile
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <i class="bi bi-stars"></i>
+
+                <p>SMART FASHION.<br>REAL TIME.</p>
+
+            </div>
+
+        </aside>
+
+        <!-- Contenido principal -->
+
+        <main class="col-lg-10 main-content">
+
+            <header class="topbar">
+
+                <span class="eyebrow">
+                    THE PERSONAL STYLE EXPERIENCE
+                </span>
+
+                <div class="topbar-actions">
+
+                    <a href="profile.html" aria-label="Perfil">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+
+                </div>
+
+            </header>
+
+            <!-- Encabezado editorial -->
+
+            <section class="page-header">
+
+                <span class="eyebrow">
+                    THE AURA COLLECTION
+                </span>
+
+                <h1>Explore <em>Looks.</em></h1>
+
+                <p>
+                    Discover a curated selection of outfits
+                    designed around your personal style,
+                    your plans and the weather.
+                </p>
+
+                <span class="eyebrow">
+                    SIX IDENTITIES. ENDLESS POSSIBILITIES.
+                </span>
+
+            </section>
+
+            <div class="row g-4">
+
+                <!-- Filtros -->
+
+                <aside class="col-12 col-xl-3">
+
+                    <div class="panel">
+
+                        <span class="eyebrow">
+                            PERSONALIZE YOUR EDIT
+                        </span>
+
+                        <h3 class="mt-3">Filters</h3>
+
+                        <div class="mb-4">
+
+                            <label for="filter-search" class="form-label">
+                                Search outfits
+                            </label>
+
+                            <input
+                                type="search"
+                                id="filter-search"
+                                class="form-control"
+                                placeholder="Buscar prendas o estilos..."
+                            >
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label for="filter-style" class="form-label">
+                                Style DNA
+                            </label>
+
+                            <select id="filter-style" class="form-select">
+
+                                <option value="Todos">Todos los estilos</option>
+                                <option value="Minimal">Minimal</option>
+                                <option value="Street Luxe">Street Luxe</option>
+                                <option value="Clean">Clean</option>
+                                <option value="Y2K">Y2K</option>
+                                <option value="Old Money">Old Money</option>
+                                <option value="Night">Night</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label for="filter-occasion" class="form-label">
+                                Occasion
+                            </label>
+
+                            <select id="filter-occasion" class="form-select">
+
+                                <option value="Casual">Casual</option>
+                                <option value="Universidad">Universidad</option>
+                                <option value="Trabajo">Trabajo</option>
+                                <option value="Date">Date</option>
+                                <option value="Party">Party</option>
+                                <option value="Night out">Night out</option>
+
+                            </select>
+
+                        </div>
+
+                        <div class="mb-4">
+
+                            <label for="filter-climate" class="form-label">
+                                Weather
+                            </label>
+
+                            <select id="filter-climate" class="form-select">
+
+                                <option value="Todos">Clima actual</option>
+                                <option value="cold">Frío</option>
+                                <option value="cool">Fresco</option>
+                                <option value="mild">Templado</option>
+                                <option value="warm">Caluroso</option>
+
+                            </select>
+
+                        </div>
+
+                        <a href="looks.html" class="secondary-button w-100">
+
+                            <i class="bi bi-arrow-counterclockwise"></i>
+
+                            Reset filters
+
+                        </a>
+
+                    </div>
+
+                    <!-- Clima dinámico -->
+
+                    <div class="weather-card">
+
+                        <span class="eyebrow">
+                            WEATHER SYNC
+                        </span>
+
+                        <div class="weather-main">
+
+                            <i class="bi bi-cloud-sun" id="weather-icon"></i>
+
+                            <span id="temperature">--°</span>
+
+                        </div>
+
+                        <strong id="weather-city">
+                            Ciudad de México
+                        </strong>
+
+                        <p id="weather-description" class="small mt-2">
+                            Consultando clima...
+                        </p>
+
+                        <div class="weather-details">
+
+                            <span>
+                                Sensación:
+                                <b id="feels-like">--</b>
+                            </span>
+
+                            <span>
+                                Lluvia:
+                                <b id="rain">--</b>
+                            </span>
+
+                            <span>
+                                Viento:
+                                <b id="wind">--</b>
+                            </span>
+
+                        </div>
+
+                        <form id="weather-form" class="location-form">
+
+                            <input
+                                type="text"
+                                id="city-input"
+                                placeholder="Cambiar ciudad"
+                                aria-label="Ciudad"
+                                required
+                            >
+
+                            <button type="submit" aria-label="Consultar clima">
+
+                                <i class="bi bi-arrow-right"></i>
+
+                            </button>
+
+                        </form>
+
+                        <small id="weather-status" role="status"></small>
+
+                    </div>
+
+                </aside>
+
+                <!-- Catálogo dinámico -->
+
+                <section class="col-12 col-xl-9">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                CURATED FOR YOU
+                            </span>
+
+                            <h2>The Collection</h2>
+
+                        </div>
+
+                        <span id="results-count" style="color:var(--muted)" role="status">
+
+                            Cargando looks...
+
+                        </span>
+
+                    </div>
+
+                    <div class="row g-4" id="looks-grid">
+
+                        <p>Preparando recomendaciones...</p>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Invitación a crear un look -->
+
+            <section class="manifesto">
+
+                <span class="eyebrow">
+                    MAKE IT YOURS
+                </span>
+
+                <h2>Style is personal.</h2>
+
+                <p>
+                    Create a look that feels uniquely yours.
+                </p>
+
+                <a href="create-look.html" class="primary-button mt-3">
+
+                    CREATE MY LOOK
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+            </section>
+
+            <footer class="footer">
+
+                <span>
+
+                    <i class="bi bi-lightning-charge"></i>
+
+                    Powered by
+
+                    <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer">
+
+                        Open-Meteo
+
+                    </a>
+
+                </span>
+
+                <span>
+                    AURA © 2026 | Academic Project
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="weather.js"></script>
+<script src="outfits.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,612 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AURA | Create My Look</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        .generator-layout {
+            align-items: start;
+        }
+
+        #generated-look > div {
+            width: 100%;
+        }
+
+        #generated-look .outfit-card {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+        }
+
+        #generated-look .outfit-image img {
+            height: 100%;
+            min-height: 380px;
+        }
+
+        .generator-placeholder {
+            min-height: 420px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            background: radial-gradient(
+                ellipse at center,
+                #29251f,
+                #141414 75%
+            );
+        }
+
+        .generator-placeholder h3 {
+            font-family: var(--serif);
+            font-size: 36px;
+            color: var(--text);
+        }
+
+        .generator-placeholder p {
+            max-width: 330px;
+            line-height: 1.8;
+        }
+
+        .step-number {
+            color: var(--accent);
+            font-family: var(--serif);
+            font-size: 30px;
+        }
+
+        .generator-step {
+            border-bottom: 1px solid var(--border);
+            padding-bottom: 22px;
+            margin-bottom: 22px;
+        }
+
+        @media (max-width: 767px) {
+
+            #generated-look .outfit-card {
+                grid-template-columns: 1fr;
+            }
+
+            #generated-look .outfit-image img {
+                min-height: 0;
+                height: auto;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body data-page="create-look">
+
+<div class="container-fluid">
+
+    <div class="row min-vh-100">
+
+        <!-- Navegación lateral -->
+
+        <aside class="col-lg-2 sidebar">
+
+            <a href="index.html" class="brand">AURA</a>
+
+            <span class="brand-subtitle">
+                DRESS FOR THE MOMENT
+            </span>
+
+            <nav class="navigation">
+
+                <a href="index.html">
+                    <i class="bi bi-house-door"></i>
+                    Discover
+                </a>
+
+                <a href="looks.html">
+                    <i class="bi bi-stars"></i>
+                    Looks
+                </a>
+
+                <a href="create-look.html" class="active">
+                    <i class="bi bi-plus-circle"></i>
+                    Create My Look
+                </a>
+
+                <a href="wardrobe.html">
+                    <i class="bi bi-bag"></i>
+                    Wardrobe
+                </a>
+
+                <a href="profile.html">
+                    <i class="bi bi-person"></i>
+                    Profile
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <i class="bi bi-stars"></i>
+
+                <p>SMART FASHION.<br>REAL TIME.</p>
+
+            </div>
+
+        </aside>
+
+        <!-- Contenido principal -->
+
+        <main class="col-lg-10 main-content">
+
+            <header class="topbar">
+
+                <span class="eyebrow">
+                    THE PERSONAL STYLE EXPERIENCE
+                </span>
+
+                <div class="topbar-actions">
+
+                    <a href="profile.html" aria-label="Perfil">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+
+                </div>
+
+            </header>
+
+            <!-- Encabezado -->
+
+            <section class="page-header">
+
+                <span class="eyebrow">
+                    YOUR PERSONAL STYLIST
+                </span>
+
+                <h1>Create My <em>Look.</em></h1>
+
+                <p>
+                    Your weather. Your plans. Your identity.
+                    Discover an outfit designed for your moment.
+                </p>
+
+            </section>
+
+            <!-- Generador personalizado -->
+
+            <div class="row g-4 generator-layout">
+
+                <!-- Formulario -->
+
+                <section class="col-12 col-xl-4">
+
+                    <div class="panel">
+
+                        <span class="eyebrow">
+                            THE STYLING EXPERIENCE
+                        </span>
+
+                        <h3 class="mt-3">
+                            Make it yours.
+                        </h3>
+
+                        <form id="create-look-form">
+
+                            <!-- Paso 1 -->
+
+                            <div class="generator-step">
+
+                                <span class="step-number">01.</span>
+
+                                <label
+                                    for="create-city"
+                                    class="form-label d-block mt-2"
+                                >
+                                    Your Location
+                                </label>
+
+                                <input
+                                    type="text"
+                                    id="create-city"
+                                    class="form-control"
+                                    placeholder="Ej. Ciudad de México"
+                                    value="Ciudad de México"
+                                    required
+                                >
+
+                                <small
+                                    class="d-block mt-2"
+                                    style="color:var(--muted)"
+                                >
+                                    Consultaremos las condiciones
+                                    meteorológicas de tu ciudad.
+                                </small>
+
+                            </div>
+
+                            <!-- Paso 2 -->
+
+                            <div class="generator-step">
+
+                                <span class="step-number">02.</span>
+
+                                <label
+                                    for="create-style"
+                                    class="form-label d-block mt-2"
+                                >
+                                    Style DNA
+                                </label>
+
+                                <select
+                                    id="create-style"
+                                    class="form-select"
+                                    required
+                                >
+
+                                    <option value="Minimal">
+                                        Minimal
+                                    </option>
+
+                                    <option value="Street Luxe">
+                                        Street Luxe
+                                    </option>
+
+                                    <option value="Clean">
+                                        Clean
+                                    </option>
+
+                                    <option value="Y2K">
+                                        Y2K
+                                    </option>
+
+                                    <option value="Old Money">
+                                        Old Money
+                                    </option>
+
+                                    <option value="Night">
+                                        Night
+                                    </option>
+
+                                </select>
+
+                                <small
+                                    class="d-block mt-2"
+                                    style="color:var(--muted)"
+                                >
+                                    Selecciona la estética que
+                                    mejor representa tu personalidad.
+                                </small>
+
+                            </div>
+
+                            <!-- Paso 3 -->
+
+                            <div class="generator-step">
+
+                                <span class="step-number">03.</span>
+
+                                <label
+                                    for="create-occasion"
+                                    class="form-label d-block mt-2"
+                                >
+                                    The Occasion
+                                </label>
+
+                                <select
+                                    id="create-occasion"
+                                    class="form-select"
+                                    required
+                                >
+
+                                    <option value="Casual">
+                                        Casual
+                                    </option>
+
+                                    <option value="Universidad">
+                                        Universidad
+                                    </option>
+
+                                    <option value="Trabajo">
+                                        Trabajo
+                                    </option>
+
+                                    <option value="Date">
+                                        Date
+                                    </option>
+
+                                    <option value="Party">
+                                        Party
+                                    </option>
+
+                                    <option value="Night out">
+                                        Night out
+                                    </option>
+
+                                </select>
+
+                                <small
+                                    class="d-block mt-2"
+                                    style="color:var(--muted)"
+                                >
+                                    Cuéntanos qué tienes planeado.
+                                </small>
+
+                            </div>
+
+                            <button
+                                type="submit"
+                                class="primary-button w-100"
+                            >
+
+                                <i class="bi bi-stars"></i>
+
+                                GENERATE MY LOOK
+
+                            </button>
+
+                            <p
+                                id="create-status"
+                                class="small mt-3"
+                                style="color:var(--accent)"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
+
+                        </form>
+
+                    </div>
+
+                </section>
+
+                <!-- Resultado personalizado -->
+
+                <section class="col-12 col-xl-8">
+
+                    <div class="section-heading">
+
+                        <div>
+
+                            <span class="eyebrow">
+                                EXCLUSIVELY FOR YOU
+                            </span>
+
+                            <h2>Your Curated Look</h2>
+
+                        </div>
+
+                    </div>
+
+                    <div class="row g-4" id="generated-look">
+
+                        <div class="col-12">
+
+                            <div class="empty-state generator-placeholder">
+
+                                <i class="bi bi-stars"></i>
+
+                                <span class="eyebrow">
+                                    AURA STYLING ENGINE
+                                </span>
+
+                                <h3 class="mt-3">
+                                    Your next look awaits.
+                                </h3>
+
+                                <p>
+                                    Selecciona tu ubicación,
+                                    estilo y ocasión para descubrir
+                                    una recomendación personalizada.
+                                </p>
+
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                    <!-- Información meteorológica -->
+
+                    <div class="weather-card mt-4" style="max-width:none">
+
+                        <span class="eyebrow">
+                            LIVE WEATHER INTELLIGENCE
+                        </span>
+
+                        <div class="weather-main">
+
+                            <i
+                                class="bi bi-cloud-sun"
+                                id="weather-icon"
+                            ></i>
+
+                            <span id="temperature">--°</span>
+
+                            <div>
+
+                                <strong id="weather-city">
+                                    Ciudad de México
+                                </strong>
+
+                                <small id="weather-description">
+                                    Consultando clima...
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                        <div class="weather-details">
+
+                            <span>
+                                Sensación:
+                                <b id="feels-like">--</b>
+                            </span>
+
+                            <span>
+                                Lluvia:
+                                <b id="rain">--</b>
+                            </span>
+
+                            <span>
+                                Viento:
+                                <b id="wind">--</b>
+                            </span>
+
+                        </div>
+
+                        <small id="weather-status" role="status"></small>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Explicación del funcionamiento -->
+
+            <section class="page-section">
+
+                <span class="eyebrow">
+                    THE SCIENCE OF STYLE
+                </span>
+
+                <h2>How AURA works.</h2>
+
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-4">
+
+                        <article class="panel h-100">
+
+                            <i
+                                class="bi bi-cloud-sun fs-2"
+                                style="color:var(--accent)"
+                            ></i>
+
+                            <h3 class="mt-3">
+                                Weather Sync
+                            </h3>
+
+                            <p style="color:var(--muted)">
+                                Consultamos temperatura,
+                                sensación térmica, lluvia
+                                y viento mediante Open-Meteo.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-12 col-md-4">
+
+                        <article class="panel h-100">
+
+                            <i
+                                class="bi bi-person-check fs-2"
+                                style="color:var(--accent)"
+                            ></i>
+
+                            <h3 class="mt-3">
+                                Style DNA
+                            </h3>
+
+                            <p style="color:var(--muted)">
+                                Adaptamos la selección de
+                                prendas a tu identidad
+                                y preferencias personales.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-12 col-md-4">
+
+                        <article class="panel h-100">
+
+                            <i
+                                class="bi bi-stars fs-2"
+                                style="color:var(--accent)"
+                            ></i>
+
+                            <h3 class="mt-3">
+                                Curated Look
+                            </h3>
+
+                            <p style="color:var(--muted)">
+                                Combinamos clima, estilo
+                                y ocasión para generar
+                                una propuesta de vestimenta.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="manifesto">
+
+                <span class="eyebrow">
+                    DRESS WITH INTENTION
+                </span>
+
+                <h2>Every moment has a look.</h2>
+
+                <p>
+                    Fashion is personal. Weather is real.
+                    AURA brings them together.
+                </p>
+
+            </section>
+
+            <footer class="footer">
+
+                <span>
+
+                    <i class="bi bi-lightning-charge"></i>
+
+                    Powered by
+
+                    <a
+                        href="https://open-meteo.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        Open-Meteo
+                    </a>
+
+                </span>
+
+                <span>
+                    AURA © 2026 | Academic Project
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="weather.js"></script>
+<script src="outfits.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

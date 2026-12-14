@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AURA | My Wardrobe</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        .wardrobe-banner {
+            padding: 35px;
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            background: linear-gradient(
+                120deg,
+                #26221c,
+                #151515
+            );
+            margin-bottom: 35px;
+        }
+
+        .wardrobe-banner h2 {
+            font-size: clamp(30px, 4vw, 48px);
+        }
+
+        .wardrobe-banner p {
+            color: var(--muted);
+            max-width: 500px;
+            line-height: 1.8;
+        }
+
+        .wardrobe-stat {
+            padding: 25px;
+            border-left: 1px solid var(--border);
+        }
+
+        .wardrobe-stat i {
+            color: var(--accent);
+            font-size: 32px;
+        }
+
+        .wardrobe-stat strong {
+            display: block;
+            font-family: var(--serif);
+            font-size: 25px;
+            font-weight: 400;
+            margin-top: 15px;
+        }
+
+        .wardrobe-toolbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .wardrobe-toolbar .form-select {
+            min-width: 210px;
+        }
+
+        @media (max-width: 767px) {
+
+            .wardrobe-stat {
+                border-left: none;
+                border-top: 1px solid var(--border);
+                padding: 25px 0 0;
+                margin-top: 25px;
+            }
+
+            .wardrobe-banner {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body data-page="wardrobe">
+
+<div class="container-fluid">
+
+    <div class="row min-vh-100">
+
+        <!-- Navegación lateral -->
+
+        <aside class="col-lg-2 sidebar">
+
+            <a href="index.html" class="brand">AURA</a>
+
+            <span class="brand-subtitle">
+                DRESS FOR THE MOMENT
+            </span>
+
+            <nav class="navigation">
+
+                <a href="index.html">
+                    <i class="bi bi-house-door"></i>
+                    Discover
+                </a>
+
+                <a href="looks.html">
+                    <i class="bi bi-stars"></i>
+                    Looks
+                </a>
+
+                <a href="create-look.html">
+                    <i class="bi bi-plus-circle"></i>
+                    Create My Look
+                </a>
+
+                <a href="wardrobe.html" class="active">
+                    <i class="bi bi-bag"></i>
+                    Wardrobe
+                </a>
+
+                <a href="profile.html">
+                    <i class="bi bi-person"></i>
+                    Profile
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <i class="bi bi-stars"></i>
+
+                <p>SMART FASHION.<br>REAL TIME.</p>
+
+            </div>
+
+        </aside>
+
+        <!-- Contenido principal -->
+
+        <main class="col-lg-10 main-content">
+
+            <header class="topbar">
+
+                <span class="eyebrow">
+                    THE PERSONAL STYLE EXPERIENCE
+                </span>
+
+                <div class="topbar-actions">
+
+                    <a href="profile.html" aria-label="Perfil">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+
+                </div>
+
+            </header>
+
+            <!-- Encabezado editorial -->
+
+            <section class="page-header">
+
+                <span class="eyebrow">
+                    YOUR PERSONAL COLLECTION
+                </span>
+
+                <h1>My <em>Wardrobe.</em></h1>
+
+                <p>
+                    A collection of moments, identities
+                    and looks that feel uniquely yours.
+                    Save your favorite outfits and revisit
+                    them whenever inspiration calls.
+                </p>
+
+            </section>
+
+            <!-- Resumen del guardarropa -->
+
+            <section class="wardrobe-banner">
+
+                <div class="row align-items-center">
+
+                    <div class="col-12 col-md-8">
+
+                        <span class="eyebrow">
+                            THE ART OF CURATION
+                        </span>
+
+                        <h2 class="mt-3">
+                            Your style, collected.
+                        </h2>
+
+                        <p>
+                            Construye tu colección personal
+                            de outfits y conserva las
+                            recomendaciones que mejor
+                            representan tu identidad.
+                        </p>
+
+                        <a href="looks.html" class="primary-button">
+
+                            EXPLORE LOOKS
+
+                            <i class="bi bi-arrow-up-right"></i>
+
+                        </a>
+
+                    </div>
+
+                    <div class="col-12 col-md-4">
+
+                        <div class="wardrobe-stat">
+
+                            <i class="bi bi-bookmark-heart"></i>
+
+                            <strong id="wardrobe-count" role="status">
+                                0 looks guardados
+                            </strong>
+
+                            <small style="color:var(--muted)">
+                                YOUR PERSONAL ARCHIVE
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Colección guardada -->
+
+            <section class="page-section">
+
+                <div class="wardrobe-toolbar">
+
+                    <div>
+
+                        <span class="eyebrow">
+                            THE PRIVATE EDIT
+                        </span>
+
+                        <h2 class="mb-0">
+                            Saved Looks
+                        </h2>
+
+                    </div>
+
+                    <div>
+
+                        <label
+                            for="wardrobe-filter"
+                            class="form-label"
+                        >
+                            Filter by Style DNA
+                        </label>
+
+                        <select
+                            id="wardrobe-filter"
+                            class="form-select"
+                        >
+
+                            <option value="Todos">
+                                Todos los estilos
+                            </option>
+
+                            <option value="Minimal">
+                                Minimal
+                            </option>
+
+                            <option value="Street Luxe">
+                                Street Luxe
+                            </option>
+
+                            <option value="Clean">
+                                Clean
+                            </option>
+
+                            <option value="Y2K">
+                                Y2K
+                            </option>
+
+                            <option value="Old Money">
+                                Old Money
+                            </option>
+
+                            <option value="Night">
+                                Night
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- JavaScript muestra los looks guardados -->
+
+                <div class="row g-4" id="wardrobe-grid">
+
+                    <div class="col-12">
+
+                        <div class="empty-state">
+
+                            <i class="bi bi-bag"></i>
+
+                            <h3>Your collection awaits.</h3>
+
+                            <p>
+                                Guarda tus outfits favoritos
+                                para comenzar tu colección.
+                            </p>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <!-- Funciones del guardarropa -->
+
+            <section class="page-section">
+
+                <span class="eyebrow">
+                    MAKE STYLE YOUR OWN
+                </span>
+
+                <h2>Your personal archive.</h2>
+
+                <div class="row g-4">
+
+                    <div class="col-12 col-md-4">
+
+                        <article class="panel h-100">
+
+                            <i
+                                class="bi bi-bookmark-heart fs-2"
+                                style="color:var(--accent)"
+                            ></i>
+
+                            <h3 class="mt-3">
+                                Save.
+                            </h3>
+
+                            <p style="color:var(--muted)">
+                                Guarda las recomendaciones
+                                que más te gusten desde
+                                cualquier sección de AURA.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-12 col-md-4">
+
+                        <article class="panel h-100">
+
+                            <i
+                                class="bi bi-grid fs-2"
+                                style="color:var(--accent)"
+                            ></i>
+
+                            <h3 class="mt-3">
+                                Organize.
+                            </h3>
+
+                            <p style="color:var(--muted)">
+                                Explora tu colección
+                                utilizando los filtros
+                                de estilo personal.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                    <div class="col-12 col-md-4">
+
+                        <article class="panel h-100">
+
+                            <i
+                                class="bi bi-arrow-repeat fs-2"
+                                style="color:var(--accent)"
+                            ></i>
+
+                            <h3 class="mt-3">
+                                Rediscover.
+                            </h3>
+
+                            <p style="color:var(--muted)">
+                                Recupera tus looks favoritos
+                                cuando necesites inspiración.
+                                Tu colección se conserva
+                                en este navegador.
+                            </p>
+
+                        </article>
+
+                    </div>
+
+                </div>
+
+            </section>
+
+            <section class="manifesto">
+
+                <span class="eyebrow">
+                    THE AURA PHILOSOPHY
+                </span>
+
+                <h2>Collect moments, not trends.</h2>
+
+                <p>
+                    Your wardrobe is an expression
+                    of who you are.
+                </p>
+
+                <a
+                    href="create-look.html"
+                    class="primary-button mt-3"
+                >
+
+                    CREATE A NEW LOOK
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+            </section>
+
+            <footer class="footer">
+
+                <span>
+
+                    <i class="bi bi-shield-check"></i>
+
+                    Your collection is stored locally.
+
+                </span>
+
+                <span>
+
+                    AURA © 2026 | Academic Project
+
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="weather.js"></script>
+<script src="outfits.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>

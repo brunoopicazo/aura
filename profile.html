@@ -1,0 +1,559 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>AURA | My Profile</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="styles.css">
+
+    <style>
+
+        .profile-cover {
+            min-height: 240px;
+            border-radius: 16px;
+            border: 1px solid var(--border);
+            background: linear-gradient(
+                120deg,
+                #171717,
+                #383128,
+                #151515
+            );
+            display: flex;
+            align-items: center;
+            padding: 40px;
+            margin-bottom: 35px;
+        }
+
+        .profile-cover h2 {
+            font-size: clamp(35px, 5vw, 65px);
+            margin-bottom: 10px;
+        }
+
+        .profile-avatar {
+            width: 95px;
+            height: 95px;
+            border-radius: 50%;
+            background: #24211d;
+            border: 1px solid var(--accent);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        .profile-avatar i {
+            font-size: 42px;
+            color: var(--accent);
+        }
+
+        .profile-stat {
+            padding: 25px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .profile-stat strong {
+            display: block;
+            font-family: var(--serif);
+            font-size: 45px;
+            font-weight: 400;
+            color: var(--accent);
+        }
+
+        .profile-stat small {
+            color: var(--muted);
+            letter-spacing: 1px;
+        }
+
+        .identity-note {
+            padding: 20px;
+            background: #201e1a;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+            color: var(--muted);
+            line-height: 1.8;
+        }
+
+        @media (max-width: 576px) {
+
+            .profile-cover {
+                padding: 25px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body data-page="profile">
+
+<div class="container-fluid">
+
+    <div class="row min-vh-100">
+
+        <!-- Navegación lateral -->
+
+        <aside class="col-lg-2 sidebar">
+
+            <a href="index.html" class="brand">AURA</a>
+
+            <span class="brand-subtitle">
+                DRESS FOR THE MOMENT
+            </span>
+
+            <nav class="navigation">
+
+                <a href="index.html">
+                    <i class="bi bi-house-door"></i>
+                    Discover
+                </a>
+
+                <a href="looks.html">
+                    <i class="bi bi-stars"></i>
+                    Looks
+                </a>
+
+                <a href="create-look.html">
+                    <i class="bi bi-plus-circle"></i>
+                    Create My Look
+                </a>
+
+                <a href="wardrobe.html">
+                    <i class="bi bi-bag"></i>
+                    Wardrobe
+                </a>
+
+                <a href="profile.html" class="active">
+                    <i class="bi bi-person"></i>
+                    Profile
+                </a>
+
+            </nav>
+
+            <div class="sidebar-footer">
+
+                <i class="bi bi-stars"></i>
+
+                <p>SMART FASHION.<br>REAL TIME.</p>
+
+            </div>
+
+        </aside>
+
+        <!-- Contenido principal -->
+
+        <main class="col-lg-10 main-content">
+
+            <header class="topbar">
+
+                <span class="eyebrow">
+                    THE PERSONAL STYLE EXPERIENCE
+                </span>
+
+                <div class="topbar-actions">
+
+                    <a href="profile.html" aria-label="Perfil">
+                        <i class="bi bi-person-circle"></i>
+                    </a>
+
+                </div>
+
+            </header>
+
+            <!-- Encabezado editorial -->
+
+            <section class="page-header">
+
+                <span class="eyebrow">
+                    THE PERSON BEHIND THE STYLE
+                </span>
+
+                <h1>My <em>Profile.</em></h1>
+
+                <p>
+                    Style begins with identity.
+                    Personalize your AURA experience
+                    and make every recommendation
+                    feel uniquely yours.
+                </p>
+
+            </section>
+
+            <!-- Portada del perfil -->
+
+            <section class="profile-cover">
+
+                <div>
+
+                    <span class="eyebrow">
+                        YOUR AURA. YOUR RULES.
+                    </span>
+
+                    <h2 class="mt-3">
+                        The art of being you.
+                    </h2>
+
+                    <p style="color:var(--muted)">
+                        Discover your identity through style.
+                    </p>
+
+                </div>
+
+            </section>
+
+            <div class="row g-4">
+
+                <!-- Resumen del usuario -->
+
+                <aside class="col-12 col-xl-4">
+
+                    <div class="panel">
+
+                        <div class="profile-avatar">
+
+                            <i class="bi bi-person"></i>
+
+                        </div>
+
+                        <span class="eyebrow">
+                            AURA MEMBER
+                        </span>
+
+                        <h3 class="mt-3">
+                            Your Style Identity
+                        </h3>
+
+                        <p style="color:var(--muted)">
+                            A personal space for your
+                            preferences, inspiration
+                            and favorite looks.
+                        </p>
+
+                        <div class="profile-stat">
+
+                            <strong id="profile-saved-count">
+                                0
+                            </strong>
+
+                            <small>SAVED LOOKS</small>
+
+                        </div>
+
+                        <div class="profile-stat">
+
+                            <strong>06</strong>
+
+                            <small>STYLE IDENTITIES</small>
+
+                        </div>
+
+                        <a
+                            href="wardrobe.html"
+                            class="secondary-button w-100 mt-4"
+                        >
+
+                            <i class="bi bi-bag"></i>
+
+                            View my wardrobe
+
+                        </a>
+
+                    </div>
+
+                    <div class="identity-note">
+
+                        <i
+                            class="bi bi-shield-check fs-4"
+                            style="color:var(--accent)"
+                        ></i>
+
+                        <p class="mt-3 mb-0">
+
+                            Tus preferencias se almacenan
+                            localmente en este navegador.
+                            AURA no requiere una cuenta
+                            ni una base de datos externa.
+
+                        </p>
+
+                    </div>
+
+                </aside>
+
+                <!-- Formulario de preferencias -->
+
+                <section class="col-12 col-xl-8">
+
+                    <div class="panel">
+
+                        <span class="eyebrow">
+                            PERSONAL INFORMATION
+                        </span>
+
+                        <h3 class="mt-3">
+                            Make it personal.
+                        </h3>
+
+                        <form id="profile-form">
+
+                            <div class="row g-4">
+
+                                <div class="col-12 col-md-6">
+
+                                    <label
+                                        for="profile-name"
+                                        class="form-label"
+                                    >
+                                        Your Name
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="profile-name"
+                                        class="form-control"
+                                        placeholder="Escribe tu nombre"
+                                        maxlength="60"
+                                        required
+                                    >
+
+                                </div>
+
+                                <div class="col-12 col-md-6">
+
+                                    <label
+                                        for="profile-city"
+                                        class="form-label"
+                                    >
+                                        Preferred Location
+                                    </label>
+
+                                    <input
+                                        type="text"
+                                        id="profile-city"
+                                        class="form-control"
+                                        placeholder="Ej. Ciudad de México"
+                                        required
+                                    >
+
+                                </div>
+
+                                <div class="col-12 col-md-6">
+
+                                    <label
+                                        for="profile-style"
+                                        class="form-label"
+                                    >
+                                        Your Style DNA
+                                    </label>
+
+                                    <select
+                                        id="profile-style"
+                                        class="form-select"
+                                    >
+
+                                        <option value="Minimal">
+                                            Minimal
+                                        </option>
+
+                                        <option value="Street Luxe">
+                                            Street Luxe
+                                        </option>
+
+                                        <option value="Clean">
+                                            Clean
+                                        </option>
+
+                                        <option value="Y2K">
+                                            Y2K
+                                        </option>
+
+                                        <option value="Old Money">
+                                            Old Money
+                                        </option>
+
+                                        <option value="Night">
+                                            Night
+                                        </option>
+
+                                    </select>
+
+                                </div>
+
+                                <div class="col-12 col-md-6">
+
+                                    <label
+                                        for="profile-size"
+                                        class="form-label"
+                                    >
+                                        Clothing Size
+                                    </label>
+
+                                    <select
+                                        id="profile-size"
+                                        class="form-select"
+                                    >
+
+                                        <option value="">
+                                            Selecciona tu talla
+                                        </option>
+
+                                        <option value="XS">XS</option>
+                                        <option value="S">S</option>
+                                        <option value="M">M</option>
+                                        <option value="L">L</option>
+                                        <option value="XL">XL</option>
+                                        <option value="XXL">XXL</option>
+
+                                    </select>
+
+                                </div>
+
+                            </div>
+
+                            <div class="mt-4">
+
+                                <button
+                                    type="submit"
+                                    class="primary-button"
+                                >
+
+                                    SAVE MY PREFERENCES
+
+                                    <i class="bi bi-check2"></i>
+
+                                </button>
+
+                            </div>
+
+                            <p
+                                id="profile-status"
+                                class="mt-3 small"
+                                style="color:var(--accent)"
+                                role="status"
+                                aria-live="polite"
+                            ></p>
+
+                        </form>
+
+                    </div>
+
+                    <!-- Identidades de estilo -->
+
+                    <div class="panel">
+
+                        <span class="eyebrow">
+                            FIND YOUR SIGNATURE
+                        </span>
+
+                        <h3 class="mt-3">
+                            The Style DNA.
+                        </h3>
+
+                        <p style="color:var(--muted)">
+                            Explora las seis identidades
+                            que forman el universo AURA.
+                        </p>
+
+                        <div class="style-tags">
+
+                            <a href="looks.html?style=Minimal">
+                                Minimal
+                            </a>
+
+                            <a href="looks.html?style=Street%20Luxe">
+                                Street Luxe
+                            </a>
+
+                            <a href="looks.html?style=Clean">
+                                Clean
+                            </a>
+
+                            <a href="looks.html?style=Y2K">
+                                Y2K
+                            </a>
+
+                            <a href="looks.html?style=Old%20Money">
+                                Old Money
+                            </a>
+
+                            <a href="looks.html?style=Night">
+                                Night
+                            </a>
+
+                        </div>
+
+                    </div>
+
+                </section>
+
+            </div>
+
+            <!-- Manifiesto -->
+
+            <section class="manifesto">
+
+                <span class="eyebrow">
+                    MORE THAN FASHION
+                </span>
+
+                <h2>Be your own inspiration.</h2>
+
+                <p>
+                    Your identity. Your moment. Your AURA.
+                </p>
+
+                <a
+                    href="create-look.html"
+                    class="primary-button mt-3"
+                >
+
+                    CREATE MY LOOK
+
+                    <i class="bi bi-arrow-up-right"></i>
+
+                </a>
+
+            </section>
+
+            <footer class="footer">
+
+                <span>
+
+                    <i class="bi bi-shield-check"></i>
+
+                    Your preferences are stored locally.
+
+                </span>
+
+                <span>
+
+                    AURA © 2026 | Academic Project
+
+                </span>
+
+            </footer>
+
+        </main>
+
+    </div>
+
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+<script src="weather.js"></script>
+<script src="outfits.js"></script>
+<script src="app.js"></script>
+
+</body>
+</html>
